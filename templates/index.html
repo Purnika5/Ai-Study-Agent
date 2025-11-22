@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Study Agent - Focus & Productivity</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-brain"></i> AI Study Agent</h1>
+            <p>Your personal study planner & focus companion</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Navigation -->
+            <nav class="nav-tabs">
+                <button class="nav-tab active" data-tab="dashboard">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </button>
+                <button class="nav-tab" data-tab="timer">
+                    <i class="fas fa-clock"></i> Timer
+                </button>
+                <button class="nav-tab" data-tab="goals">
+                    <i class="fas fa-target"></i> Goals
+                </button>
+                <button class="nav-tab" data-tab="study-notes">
+                    <i class="fas fa-book"></i> Study Notes
+                </button>
+                <button class="nav-tab" data-tab="short-notes">
+                    <i class="fas fa-sticky-note"></i> Short Notes
+                </button>
+                <button class="nav-tab" data-tab="analytics">
+                    <i class="fas fa-chart-line"></i> Analytics
+                </button>
+                <button class="nav-tab" data-tab="settings">
+                    <i class="fas fa-cog"></i> Settings
+                </button>
+            </nav>
+
+            <!-- Dashboard Tab -->
+            <div id="dashboard-tab" class="tab-content active">
+                <!-- Subject Input Section -->
+                <div class="card input-card">
+                    <h2><i class="fas fa-edit"></i>Generate Time Table</h2>
+                    <div class="input-group">
+                        <input type="text" id="subject" placeholder="e.g., Math, Physics, History" maxlength="50">
+                        <button id="generate-btn" class="btn-primary">
+                            <i class="fas fa-magic"></i>Create Study Plan
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stats Dashboard -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="total-time">0h 0m</h3>
+                            <p>Total Study Time</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-tomato"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="completed-pomodoros">0</h3>
+                            <p>Daily Study Goal</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="streak-display">0</h3>
+                            <p>Day Streak</p>
+                        </div>
+                    </div>
+                    <div class="stat-card" id="notes-preview-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="notes-preview">No notes yet</h3>
+                            <p>Short Notes Preview</p>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <div class="card plan-card" id="plan-section">
+                    <h2><i class="fas fa-calendar-alt"></i> Your Study Plan</h2>
+                    <div id="study-plan" class="study-plan">Enter a subject above and click "Create Study Plan" to generate your personalized study schedule.</div>
+                </div>
+
+
+                <!-- Motivation Section -->
+                <div class="card motivation-card">
+                    <h2><i class="fas fa-quote-left"></i> Stay Motivated</h2>
+                    <div class="quote-container">
+                        <blockquote id="motivation-quote">
+                            "The only way to do great work is to love what you do."
+                        </blockquote>
+
+                    </div>
+                    <button id="new-quote-btn" class="btn-outline">
+                        <i class="fas fa-refresh"></i> New Quote
+                    </button>
+                </div>
+
+                <!-- Quick Tips -->
+                <div class="card tips-card">
+                    <h2><i class="fas fa-lightbulb"></i> Quick Study Tips</h2>
+                    <ul class="tips-list">
+                        <li><i class="fas fa-check-circle"></i> Start with easy topics first to build confidence and
+                            momentum.</li>
+                        <li><i class="fas fa-check-circle"></i> Do active recall — test yourself instead of re-reading.
+                        </li>
+                        <li><i class="fas fa-check-circle"></i> Make short notes and revise using summaries or mind
+                            maps.</li>
+                        <li><i class="fas fa-check-circle"></i> Avoid distractions by keeping your phone away.</li>
+                        <li><i class="fas fa-check-circle"></i> Study in small chunks and take short breaks to stay
+                            fresh.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Timer Tab -->
+            <div id="timer-tab" class="tab-content">
+                <!-- Timer Section -->
+                <div class="card timer-card">
+                    <h2><i class="fas fa-clock"></i> Study Session</h2>
+                    <div class="timer-duration-input">
+                        <label for="timer-duration">Session Duration (minutes):</label>
+                        <input type="number" id="timer-duration" min="1" max="120" value="25" placeholder="25">
+                    </div>
+                    <div class="timer-display">
+                        <div class="circular-timer">
+                            <div class="timer-circle">
+                                <div class="timer-progress"></div>
+                                <div class="timer-text">
+                                    <span id="timer-display">25:00</span>
+                                    <span id="timer-phase">Ready to Focus</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timer-controls">
+                        <button id="start-timer" class="btn-success">
+                            <i class="fas fa-play"></i> Start Focus
+                        </button>
+                        <button id="pause-timer" class="btn-warning" style="display: none;">
+                            <i class="fas fa-pause"></i> Pause
+                        </button>
+                        <button id="reset-timer" class="btn-secondary">
+                            <i class="fas fa-redo"></i> Reset
+                        </button>
+                    </div>
+                    <div class="session-info">
+                        <div class="info-item">
+                            <span>Session:</span>
+                            <span id="session-count">1</span>
+                        </div>
+                        <div class="info-item">
+                            <span>Completed:</span>
+                            <span id="completed-pomodoros-timer">0</span>
+                        </div>
+                        <div class="info-item">
+                            <span>Focus Score:</span>
+                            <span id="focus-score">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ambient Sounds -->
+                <div class="card sound-card">
+                    <h2><i class="fas fa-music"></i> Ambient Sounds</h2>
+                    <div class="sound-controls">
+                        <select id="sound-select">
+                            <option value="">Select Sound</option>
+                            <option value="rain">Rain</option>
+                            <option value="ocean">Ocean Waves</option>
+                            <option value="forest">Forest</option>
+                            <option value="cafe">Coffee Shop</option>
+                            <option value="white-noise">White Noise</option>
+                        </select>
+                        <button id="play-sound" class="btn-outline">
+                            <i class="fas fa-play"></i> Play
+                        </button>
+                        <button id="stop-sound" class="btn-outline">
+                            <i class="fas fa-stop"></i> Stop
+                        </button>
+                        <div class="volume-control">
+                            <label for="volume-slider">Volume:</label>
+                            <input type="range" id="volume-slider" min="0" max="100" value="50">
+                        </div>
+                    </div>
+                    <audio id="ambient-audio" loop></audio>
+                </div>
+            </div>
+
+            <!-- Goals Tab -->
+            <div id="goals-tab" class="tab-content">
+                <div class="card goals-card">
+                    <h2><i class="fas fa-target"></i> Daily Goals</h2>
+                    <div class="goals-form">
+                        <div class="goal-input">
+                            <label for="goal-hours">Study Hours Goal:</label>
+                            <input type="number" id="goal-hours" min="1" max="12" placeholder="e.g., 4">
+                        </div>
+                        <div class="goal-input">
+                            <label for="goal-pomodoros">Pomodoros Goal:</label>
+                            <input type="number" id="goal-pomodoros" min="1" max="20" placeholder="e.g., 8">
+                        </div>
+                        <button id="save-goals" class="btn-primary">
+                            <i class="fas fa-save"></i> Save Goals
+                        </button>
+                    </div>
+                    <div class="goals-progress">
+                        <div class="progress-item">
+                            <div class="progress-label">
+                                <span>Hours Progress</span>
+                                <span id="hours-progress">0/0</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div id="hours-fill" class="progress-fill"></div>
+                            </div>
+                        </div>
+                        <div class="progress-item">
+                            <div class="progress-label">
+                                <span>Pomodoros Progress</span>
+                                <span id="pomodoros-progress">0/0</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div id="pomodoros-fill" class="progress-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Study Notes Tab -->
+            <div id="study-notes-tab" class="tab-content">
+                <div class="card notes-card">
+                    <h2><i class="fas fa-book"></i> Study Notes</h2>
+                    <textarea id="notes-textarea"
+                        placeholder="Write your study notes here... Keep track of important concepts, formulas, or insights from your study sessions."></textarea>
+                    <div class="notes-controls">
+                        <button id="save-notes" class="btn-primary">
+                            <i class="fas fa-save"></i> Save Notes
+                        </button>
+                        <button id="export-notes" class="btn-outline">
+                            <i class="fas fa-download"></i> Export Notes
+                        </button>
+                        <button id="clear-notes" class="btn-secondary">
+                            <i class="fas fa-trash"></i> Clear Notes
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Short Notes Tab -->
+            <div id="short-notes-tab" class="tab-content">
+                <div class="card short-notes-card">
+                    <h2><i class="fas fa-sticky-note"></i> Short Notes</h2>
+                    <div class="short-notes-input">
+                        <input type="text" id="short-note-input" placeholder="Add a quick note..." maxlength="100">
+                        <button id="add-short-note-btn" class="btn-outline">
+                            <i class="fas fa-plus"></i> Add
+                        </button>
+                    </div>
+                    <div id="short-notes-list" class="short-notes-list">
+                        <!-- Short notes will be displayed here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Tab -->
+            <div id="analytics-tab" class="tab-content">
+                <div class="card analytics-card">
+                    <h2><i class="fas fa-chart-line"></i> Study Analytics</h2>
+                    <div class="chart-container">
+                        <canvas id="weekly-chart"></canvas>
+                    </div>
+                </div>
+                <div class="card achievements-card">
+                    <h2><i class="fas fa-trophy"></i> Achievements</h2>
+                    <div id="achievements-list" class="achievements-list">
+                        <div class="achievement-item locked">
+                            <i class="fas fa-tomato"></i>
+                            <div>
+                                <h4>First Pomodoro</h4>
+                                <p>Complete your first study session</p>
+                            </div>
+                        </div>
+                        <div class="achievement-item locked">
+                            <i class="fas fa-fire"></i>
+                            <div>
+                                <h4>Streak Master</h4>
+                                <p>Maintain a 7-day study streak</p>
+                            </div>
+                        </div>
+                        <div class="achievement-item locked">
+                            <i class="fas fa-star"></i>
+                            <div>
+                                <h4>XP Champion</h4>
+                                <p>Earn 500 XP points</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Tab -->
+            <div id="settings-tab" class="tab-content">
+                <div class="card settings-card">
+                    <h2><i class="fas fa-cog"></i> Settings</h2>
+                    <div class="settings-section">
+                        <h3>Timer Settings</h3>
+                        <div class="setting-item">
+                            <label for="work-duration">Work Duration (minutes):</label>
+                            <input type="number" id="work-duration" min="15" max="60" value="25">
+                        </div>
+                        <div class="setting-item">
+                            <label for="short-break">Short Break (minutes):</label>
+                            <input type="number" id="short-break" min="3" max="15" value="5">
+                        </div>
+                        <div class="setting-item">
+                            <label for="long-break">Long Break (minutes):</label>
+                            <input type="number" id="long-break" min="10" max="30" value="15">
+                        </div>
+                    </div>
+                    <div class="settings-section">
+                        <h3>Appearance</h3>
+                        <div class="setting-item">
+                            <label for="dark-mode-toggle">Dark Mode:</label>
+                            <button id="dark-mode-toggle" class="toggle-btn">
+                                <i class="fas fa-moon"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="settings-section">
+                        <h3>Notifications</h3>
+                        <div class="setting-item">
+                            <label for="notifications-toggle">Enable Notifications:</label>
+                            <input type="checkbox" id="notifications-toggle" checked>
+                        </div>
+                        <div class="setting-item">
+                            <label for="sound-toggle">Enable Sounds:</label>
+                            <input type="checkbox" id="sound-toggle" checked>
+                        </div>
+                    </div>
+                    <button id="save-settings" class="btn-primary">
+                        <i class="fas fa-save"></i> Save Settings
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Break Reminder Modal -->
+    <div id="break-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <i class="fas fa-coffee"></i>
+                <h2>Break Time!</h2>
+            </div>
+            <p>Great job! Take a 5-minute break to recharge.</p>
+            <div class="break-activities">
+                <h3>Suggested activities:</h3>
+                <ul>
+                    <li>Stretch your body</li>
+                    <li>Drink some water</li>
+                    <li>Look at something far away</li>
+                    <li>Take deep breaths</li>
+                </ul>
+            </div>
+            <button id="resume-study-btn" class="btn-primary">
+                <i class="fas fa-play"></i> Resume Study
+            </button>
+        </div>
+    </div>
+
+    <!-- Long Break Modal -->
+    <div id="long-break-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <i class="fas fa-utensils"></i>
+                <h2>Long Break!</h2>
+            </div>
+            <p>Excellent work! You've completed 4 pomodoros. Take a longer 15-30 minute break.</p>
+            <div class="break-activities">
+                <h3>Perfect for:</h3>
+                <ul>
+                    <li>Have a healthy snack</li>
+                    <li>Go for a short walk</li>
+                    <li>Call a friend or family</li>
+                    <li>Do some light exercise</li>
+                </ul>
+            </div>
+            <button id="resume-study-btn-long" class="btn-primary">
+                <i class="fas fa-play"></i> Start Next Session
+            </button>
+        </div>
+    </div>
+
+    <!-- Plan Modal -->
+    <div id="plan-modal" class="modal">
+        <div class="modal-content large-modal">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h2>Your Study Plan</h2>
+                </div>
+                <button class="close-modal" id="close-plan-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="plan-output" class="modal-body"></div>
+        </div>
+    </div>
+    <!-- Tips Modal -->
+    <div id="tips-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <i class="fas fa-lightbulb"></i>
+                    <h2>Productivity Tip</h2>
+                </div>
+                <button class="close-modal" id="close-tips-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="tips-output" class="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Summary Modal -->
+    <div id="summary-modal" class="modal">
+        <div class="modal-content large-modal">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <i class="fas fa-chart-bar"></i>
+                    <h2>Daily Summary</h2>
+                </div>
+                <button class="close-modal" id="close-summary-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="summary-output" class="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Achievement Notification -->
+    <div id="achievement-notification" class="achievement-popup" style="display: none;">
+        <div class="achievement-content">
+            <i class="fas fa-trophy"></i>
+            <h3 id="achievement-title">Achievement Unlocked!</h3>
+            <p id="achievement-text">Great job!</p>
+        </div>
+    </div>
+
+    <!-- Progress Bar for Plan Generation -->
+    <div id="progress-bar" class="progress-container" style="display: none;">
+        <div class="progress-bar-bg">
+            <div class="progress" id="progress-fill"></div>
+        </div>
+        <p>Generating your personalized study plan...</p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
